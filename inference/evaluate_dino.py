@@ -299,19 +299,19 @@ def evaluate(model, dataloader):
 if __name__ == '__main__':
     # Argument parser
     parser = argparse.ArgumentParser(description='parser for evaluation')
-    parser.add_argument('--root_list', nargs='+',
-                        default=[
-                            '/data_center/data2/dataset/detection_dataset/synthbuster/synthbuster/dalle2',
-                        ])
+    parser.add_argument('--root_list', nargs='+', required=True)
     # parser.add_argument('--detector_type', type=str, default='cnn')
     parser.add_argument('--fake_equal_real', action='store_false')
     parser.add_argument('--batch_size', type=int, default=4, help='Batch size for evaluation')
     parser.add_argument('--crop_size', type=int, default=336, help='Patch crop size')
-    parser.add_argument('--output_file', type=str, default=None, help='Output file for evaluation results')
+    parser.add_argument('--output_file', '--output_path', dest='output_file', type=str, default=None, help='Output file for evaluation results')
 
     parser.add_argument('--model', default='dino', type=str)
     parser.add_argument('--normalization', default='imagenet', type=str)
-    parser.add_argument('--ckpt', type=str, default=None, 
+    parser.add_argument('--backbone_path', default='facebook/dinov2-with-registers-large')
+    parser.add_argument('--feature_pooling', choices=['cls', 'patch_mean'], default='cls')
+    parser.add_argument('--detector_head', choices=['linear', 'mlp'], default='linear')
+    parser.add_argument('--ckpt', type=str, required=True, 
                         help='Path to the model checkpoint')
 
 
@@ -380,7 +380,7 @@ if __name__ == '__main__':
     if args.model == 'dino':
         # dino
         detector_name = 'Dino'
-        detector = dino_classifier(classifier_type='linear')
+        detector = dino_classifier(model_name=args.backbone_path, classifier_type=args.detector_head, feature_pooling=args.feature_pooling)
         checkpoint_path = args.ckpt
         checkpoint = torch.load(checkpoint_path, map_location='cpu')
         detector.load_state_dict(checkpoint['model_state_dict'], strict=True)

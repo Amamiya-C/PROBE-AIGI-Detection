@@ -1,0 +1,10 @@
+# Python 3.10; relevant versions from the existing alignprop environment.
+# Optional contrastive loss: python -m pip install pytorch-metric-learning
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.56.0
+numpy==2.2.6
+pillow==11.3.0
+scipy==1.15.3
+scikit-learn==1.7.1
+tensorboard==2.20.0

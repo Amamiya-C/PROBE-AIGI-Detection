@@ -1,0 +1,27 @@
+# Python 3.10; combined dependencies for all three parts.
+# Optional contrastive loss: python -m pip install pytorch-metric-learning
+# Optional boundary features: install bitsandbytes or xformers when enabling their flags.
+absl-py==2.3.1
+accelerate==1.10.0
+diffusers==0.34.0
+huggingface-hub==0.34.3
+joblib==1.5.2
+matplotlib==3.10.5
+ml-collections==1.1.0
+mmengine==0.10.7
+numpy==2.2.6
+peft==0.17.0
+pillow==11.3.0
+protobuf==3.20.3
+safetensors==0.5.3
+scikit-learn==1.7.1
+scipy==1.15.3
+sentencepiece==0.2.0
+swanlab==0.6.8
+tensorboard==2.20.0
+timm==1.0.19
+tokenizers==0.22.2
+torch==2.7.1
+torchvision==0.22.1
+tqdm==4.67.1
+transformers==4.56.0

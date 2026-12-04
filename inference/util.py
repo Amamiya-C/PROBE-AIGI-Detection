@@ -257,8 +257,6 @@ def data_augment(img, data_augment_params=None, mode='random', crop_size=224):
 #         # image = image.permute(1, 2, 0)
 #         # image_array = image.byte().cpu().numpy()
 #         # image_pil = Image.fromarray(image_array)
-#         # image_pil.save(f"/data3/czj21164/proj/proposal/data/image_per_step/{step}.png")
 #         image = image.detach().cpu()
 #         image = transforms.ToPILImage()(image.squeeze())
-#         image.save(f"/data3/czj21164/proj/proposal/data/image_per_step/{step}.png")
 #     return callback_kwargs

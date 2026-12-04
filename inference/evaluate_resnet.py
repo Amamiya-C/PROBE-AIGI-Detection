@@ -290,10 +290,8 @@ def evaluate(model, dataloader):
 if __name__ == '__main__':
     # Argument parser
     parser = argparse.ArgumentParser(description='parser for evaluation')
-    parser.add_argument('--root_list', nargs='+',
-                        default=[
-                            '/data_center/data2/dataset/detection_dataset/synthbuster/synthbuster/dalle2',
-                        ])
+    parser.add_argument('--root_list', nargs='+', required=True)
+    parser.add_argument('--detector_head', choices=['linear', 'mlp'], default='linear')
     parser.add_argument('--detector_type', type=str, default='cnn', help='cnn->imagenet normalization')
     parser.add_argument('--fake_equal_real', action='store_false')
     parser.add_argument('--batch_size', type=int, default=8, help='Batch size for evaluation')
@@ -309,7 +307,7 @@ if __name__ == '__main__':
     parser.add_argument("--scale_value", default=1.0, type=float)
 
     parser.add_argument("--output_path", type=str, default=None)
-    parser.add_argument("--ckpt", type=str)
+    parser.add_argument("--ckpt", type=str, required=True)
 
     args = parser.parse_args()
 
@@ -367,7 +365,7 @@ if __name__ == '__main__':
     # load detector 
     # ResNet 
     detector_name = 'ResNet50'
-    detector = resnet50(num_classes=1, classifier_type='linear')
+    detector = resnet50(num_classes=1, classifier_type=args.detector_head)
     checkpoint_path = args.ckpt
     checkpoint = torch.load(checkpoint_path, map_location='cpu')
     detector.load_state_dict(checkpoint['model_state_dict'],strict=True)

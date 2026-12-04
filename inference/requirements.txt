@@ -1,0 +1,9 @@
+# Python 3.10; inference dependencies.
+torch==2.7.1
+torchvision==0.22.1
+transformers==4.56.0
+numpy==2.2.6
+pillow==11.3.0
+matplotlib==3.10.5
+scipy==1.15.3
+scikit-learn==1.7.1
